@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import CategoryCard from '../components/CategoryCard';
 
+//demo data
 const animals = [
   {
     id: 'cow',
