@@ -70,6 +70,7 @@ export default function CommentsScreen({ route, navigation }) {
   };
 
   const handleLike = async (commentId) => {
+    console.log(`Attempting to like/unlike comment with ID: ${commentId}`);
     if (!currentUserId) {
       Alert.alert('Not logged in', 'You must be logged in to like comments.');
       return;
@@ -103,6 +104,7 @@ export default function CommentsScreen({ route, navigation }) {
       }
 
       const updatedComment = await response.json();
+      console.log(`Comment ${likeOrUnlike}d:`, updatedComment); // Log the updated comment for debugging
 
       setComments((prevComments) =>
         prevComments.map((item) =>

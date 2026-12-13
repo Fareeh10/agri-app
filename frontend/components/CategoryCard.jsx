@@ -24,18 +24,24 @@ export default function CategoryCard({ item, onPress }) {
 
 const styles = StyleSheet.create({
   card: {
-    width: '47%',
-
-    backgroundColor: '#fff',
-
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#0d0c0c2d',
-    borderRadius: 17,
-    
+    borderColor: '#E5EAE5',
     justifyContent: 'center',
     alignItems: 'center',
-
-    padding: 40,
+    gap: 10,
+    width: '47%',
+    height: '47%',
+    padding: 15,
+    aspectRatio: 1,
+    borderRadius: 17,
+    // iOS Shadow
+    shadowColor: '#142D19',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    // Android Shadow
+    elevation: 2,
   },
 
   pressed: {

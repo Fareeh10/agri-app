@@ -63,13 +63,13 @@ router.post('/:commentId/:likeOrUnlike', async (req, res) => {
 
     if (likeOrUnlike === 'like') {
       update = {
-        $addToSet: { likes: userId },  // addToSet ensures that the userId is added only if it doesn't already exist in the likes array.
+        $addToSet: { likes: userId.toString().trim() },  // addToSet ensures that the userId is added only if it doesn't already exist in the likes array.
         // $push: { likes: userId }
       };
     } 
     else if (likeOrUnlike === 'unlike') {
       update = {
-        $pull: { likes: userId },
+        $pull: { likes: userId.toString().trim() },
       };
     } 
     else {
@@ -81,7 +81,7 @@ router.post('/:commentId/:likeOrUnlike', async (req, res) => {
     const updatedComment = await Comment.findByIdAndUpdate( 
       commentId,
       update,
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!updatedComment) {

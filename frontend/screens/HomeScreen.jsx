@@ -18,7 +18,7 @@ export default function HomeScreen({ navigation }) {
       >
         
 
-        <Text style={styles.title}>Library</Text>
+        <Text style={styles.title}>Farm Guides</Text>
         <View style={styles.library}>
           <TouchableOpacity
             style={[styles.library_element]}
@@ -70,7 +70,7 @@ export default function HomeScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff00',
+    backgroundColor: '#F7F9F7',
 },
   scrollContent: {
     paddingBottom: 30,
@@ -92,9 +92,9 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   library_element: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#0d0c0c2d',
+    borderColor: '#E5EAE5',
     justifyContent: 'center',
     alignItems: 'center',
     gap: 10,
@@ -103,6 +103,13 @@ const styles = StyleSheet.create({
     padding: 15,
     aspectRatio: 1,
     borderRadius: 17,
+    // iOS Shadow
+    shadowColor: '#142D19',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    // Android Shadow
+    elevation: 2,
   },
   library_element_text: {
     fontWeight: 'bold',
@@ -128,18 +135,26 @@ const styles = StyleSheet.create({
   //   borderRadius: 17,
   // },
   tool_element: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#0d0c0c2d',
-    flexDirection : 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    gap: 18,
-    width: '100%',
-    height: 77,
-    paddingHorizontal: 20,
-    borderRadius: 17,
-  },
+  backgroundColor: '#FFFFFF',
+  borderWidth: 1,
+  borderColor: '#E5EAE5',
+  borderRadius: 16,
+  flexDirection: 'row',
+  justifyContent: 'flex-start',
+  alignItems: 'center',
+  gap: 16,
+  width: '100%',
+  minHeight: 76,
+  paddingVertical: 14,
+  paddingHorizontal: 18,
+  // iOS Shadow
+  shadowColor: '#142D19',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.06,
+  shadowRadius: 12,
+  // Android Shadow
+  elevation: 2,
+},
   tool_element_text: {
     textAlign: 'center',
     fontWeight : '500'

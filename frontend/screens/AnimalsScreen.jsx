@@ -80,7 +80,7 @@ export default function AnimalsScreen({ navigation }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#ffffff00',
+        backgroundColor: '#F7F9F7',
     },
 
     content: {

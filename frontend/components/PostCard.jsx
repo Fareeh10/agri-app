@@ -2,11 +2,72 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function PostCard({ post }) {
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
+
+export default function PostCard ({ post }) {
   const navigation = useNavigation();
   const [expanded, setExpanded] = useState(false);
   const shouldTruncate = post.content?.length > 140;
+  const [posts, setPosts] = useState(post.posts || []); // Initialize posts state with post.posts or an empty array
+
+
+  const handleLike = async (postId) => {
+    const savedUser = await  AsyncStorage.getItem('user');
+    const currentUserId = savedUser ? JSON.parse(savedUser)._id : null;
+
+    console.log(`Attempting to like/unlike post with ID: ${postId}`);
+    if (!currentUserId) {
+      Alert.alert('Not logged in', 'You must be logged in to like posts.');
+      return;
+    }
+
+    const post = posts.find((item) => { 
+        return item._id === postId;
+    });
+    if (!post) return;
+
+    const alreadyLiked = post.likes?.some(
+      (like) => String(like?._id ?? like) === String(currentUserId)
+    ) ?? false;
+
+    const likeOrUnlike = alreadyLiked ? 'unlike' : 'like';
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/posts/${postId}/${likeOrUnlike}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ userId: currentUserId }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      const updatedpost = await response.json();
+      console.log(`post ${likeOrUnlike}d:`, updatedpost); // Log the updated post for debugging
+
+      setPosts((prevPosts) =>
+        prevPosts.map((item) =>
+          item._id === postId
+            ? {
+                ...item,
+                likes: updatedpost.likes,
+              }
+            : item
+        )
+      );
+    } catch (error) {
+      console.error('Error liking post:', error);
+    }
+  };
+
 
   return (
     <View style={styles.card}>
@@ -63,7 +124,7 @@ export default function PostCard({ post }) {
 
         <Pressable style={styles.action}
           onPress={() => {
-            // Handle like action here
+            handleLike(post._id);
           }}
         >
           <Ionicons
@@ -72,13 +133,13 @@ export default function PostCard({ post }) {
             color="#010101"
           />
           <Text style={styles.actionText}>
-            {post.likes}
+            {post.likes? post.likes.length : 0}
           </Text>
         </Pressable>
 
         <Pressable
           style={styles.action}
-          onPress={() => navigation.navigate('Comments', { postId: post.id })}
+          onPress={() => navigation.navigate('Comments', { postId: post._id })}
         >
           <Ionicons
             name="chatbubble-outline"

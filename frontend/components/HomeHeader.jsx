@@ -21,7 +21,7 @@ export default function HomeHeader() {
       <View style={styles.brandContainer}>
 
         <Image
-          source={require('../assets/green.png')}
+          source={require('../assets/green5.png')}
           style={styles.logo}
         />
 
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   },
 
   logo: {
-    width: 50,
+    width: 45,
     height: 50,
     resizeMode: 'contain',
     marginRight: 15,

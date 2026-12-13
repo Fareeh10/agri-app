@@ -108,5 +108,87 @@ router.post('/', async (req, res) => {
   }
 });
 
+// POST /api/posts/:id/like
+router.post('/:id/like', async (req, res) => {
+  try {
+    const { userId } = req.body;
+
+    if (!userId) {
+      return res.status(400).json({
+        message: 'userId is required',
+      });
+    }
+
+    const post = await Post.findById(req.params.id);
+
+    if (!post) {
+      return res.status(404).json({
+        message: 'Post not found',
+      });
+    }
+
+    const alreadyLiked = post.likes.some(
+      (like) => like.toString() === userId.toString()
+    );
+
+    if (alreadyLiked) {
+      return res.status(400).json({
+        message: 'Post already liked',
+      });
+    }
+
+    post.likes.push(userId);
+    await post.save();
+
+    return res.status(200).json({
+      message: 'Post liked successfully',
+      likes: post.likes,
+    });
+  } catch (error) {
+    console.error('Error liking post:', error);
+
+    return res.status(500).json({
+      message: 'Failed to like post',
+    });
+  }
+});
+
+// POST /api/posts/:id/unlike
+router.post('/:id/unlike', async (req, res) => {
+  try {
+    const { userId } = req.body;
+
+    if (!userId) {
+      return res.status(400).json({
+        message: 'userId is required',
+      });
+    }
+
+    const post = await Post.findById(req.params.id);
+
+    if (!post) {
+      return res.status(404).json({
+        message: 'Post not found',
+      });
+    }
+
+    post.likes = post.likes.filter(
+      (like) => like.toString() !== userId.toString()
+    );
+
+    await post.save();
+
+    return res.status(200).json({
+      message: 'Post unliked successfully',
+      likes: post.likes,
+    });
+  } catch (error) {
+    console.error('Error unliking post:', error);
+
+    return res.status(500).json({
+      message: 'Failed to unlike post',
+    });
+  }
+});
 
 export default router;

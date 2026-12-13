@@ -135,14 +135,14 @@ export default function CommunityScreen({ navigation }) {
               <PostCard
                 key={post._id}
                 post={{
-                  id: post._id,
+                  _id: post._id,
                   user: {
                     name: post.authorId?.name || 'Unknown user',
                   },
                   time: new Date(post.createdAt).toLocaleString(),
                   content: post.content,
                   image: post.image || null,
-                  likes: post.likes?.length || 0,
+                  likes: post.likes || [],
                   comments: post.commentCount,
                 }}
               />
